@@ -1,13 +1,13 @@
 services:
-  web:
+  producer:
     build: .
-    ports:
-      - "5000:5000"
+    command: ["python", "producer.py"]
+    depends_on:
+      - redis
+  consumer:
+    build: .
+    command: ["python", "consumer.py"]
+    depends_on:
+      - redis
   redis:
     image: redis:7
-    command: redis-server --save 60 1
-    volumes:
-      - redis_data:/data
-
-volumes:
-  redis_data:
